@@ -498,7 +498,8 @@ class TypeScriptClassRenderer {
      * 1. Destructures component flags and options from the options parameter
      * 2. Merges default configuration with user-provided options
      * 3. Calls super() with merged options
-     * 4. Applies component defaults via applyDefaults()
+     * 4. Applies component defaults via applyDefaults(), with the merged options for the
+     *    settings that need them after construction (the `LICENSE` copyright line)
      *
      * @param options - Generator configuration
      * @param optionsInterface - Name of the options interface
@@ -522,10 +523,11 @@ class TypeScriptClassRenderer {
         this.buffer.line(`const { ${destructure.join(", ")}, ...baseOptions } = options;`);
         this.buffer.line();
         this.buffer.line("/* Merge default configuration with user options and initialize base class */");
-        this.buffer.line(`super(deepMerge<${baseOptionsType}>(${configPath}, baseOptions));`);
+        this.buffer.line(`const projectOptions = deepMerge<${baseOptionsType}>(${configPath}, baseOptions);`);
+        this.buffer.line("super(projectOptions);");
         this.buffer.line();
         this.buffer.line("/* Apply component defaults and instantiate enabled components */");
-        this.buffer.line(`applyDefaults(this, ${componentArray});`);
+        this.buffer.line(`applyDefaults(this, ${componentArray}, projectOptions);`);
         this.buffer.close("}");
     }
 

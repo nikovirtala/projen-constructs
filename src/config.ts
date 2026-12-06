@@ -1,5 +1,6 @@
 import { awscdk, cdk, javascript, type Component as ProjenComponent, typescript } from "projen";
 import type { TypeScriptProjectOptions } from "projen/lib/typescript";
+import { addLicenseTitle, type LicenseCopyrightOptions } from "./license";
 import { AwsCdkAppSampleCode } from "./native-typescript";
 import { mergeAll } from "./utils";
 import * as versions from "./versions.json";
@@ -91,8 +92,10 @@ export function applyDefaults(
         | typescript.TypeScriptProject
         | cdk.JsiiProject,
     components: Component[],
+    options: LicenseCopyrightOptions = {},
 ) {
     configureProject(project);
+    addLicenseTitle(project, project.package.license, options);
     injectComponents(project, components);
 }
 

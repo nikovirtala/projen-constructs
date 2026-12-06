@@ -79,12 +79,17 @@ export class ClassName extends BaseClass {
     constructor(options: OptionsInterface) {
         const { mise, vitest, vitestOptions, ...baseOptions } = options;
 
-        super(deepMerge<BaseOptionsType>(defaultOptions.module.ClassName, baseOptions));
+        const projectOptions = deepMerge<BaseOptionsType>(defaultOptions.module.ClassName, baseOptions);
+        super(projectOptions);
 
-        applyDefaults(this, [
-            { component: Mise, enabled: mise },
-            { component: Vitest, enabled: vitest, options: vitestOptions },
-        ]);
+        applyDefaults(
+            this,
+            [
+                { component: Mise, enabled: mise },
+                { component: Vitest, enabled: vitest, options: vitestOptions },
+            ],
+            projectOptions,
+        );
     }
 }
 ```

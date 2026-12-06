@@ -23,9 +23,10 @@ export class TypeScriptProject extends typescript.TypeScriptProject {
         const { homebrew, homebrewOptions, mise, miseOptions, vitest, vitestOptions, ...baseOptions } = options;
 
         /* Merge default configuration with user options and initialize base class */
-        super(deepMerge<typescript.TypeScriptProjectOptions>(defaultOptions.typescript.TypeScriptProject, baseOptions));
+        const projectOptions = deepMerge<typescript.TypeScriptProjectOptions>(defaultOptions.typescript.TypeScriptProject, baseOptions);
+        super(projectOptions);
 
         /* Apply component defaults and instantiate enabled components */
-        applyDefaults(this, [{ component: Homebrew, enabled: homebrew, options: homebrewOptions }, { component: Mise, enabled: mise, options: miseOptions }, { component: Vitest, enabled: vitest, options: vitestOptions }]);
+        applyDefaults(this, [{ component: Homebrew, enabled: homebrew, options: homebrewOptions }, { component: Mise, enabled: mise, options: miseOptions }, { component: Vitest, enabled: vitest, options: vitestOptions }], projectOptions);
     }
 }

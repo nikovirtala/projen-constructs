@@ -24,9 +24,10 @@ export class JsiiProject extends cdk.JsiiProject {
         const { homebrew, homebrewOptions, mise, miseOptions, vitest, vitestOptions, typeDoc, typeDocOptions, ...baseOptions } = options;
 
         /* Merge default configuration with user options and initialize base class */
-        super(deepMerge<cdk.JsiiProjectOptions>(defaultOptions.cdk.JsiiProject, baseOptions));
+        const projectOptions = deepMerge<cdk.JsiiProjectOptions>(defaultOptions.cdk.JsiiProject, baseOptions);
+        super(projectOptions);
 
         /* Apply component defaults and instantiate enabled components */
-        applyDefaults(this, [{ component: Homebrew, enabled: homebrew, options: homebrewOptions }, { component: Mise, enabled: mise, options: miseOptions }, { component: Vitest, enabled: vitest, options: vitestOptions }, { component: TypeDoc, enabled: typeDoc, options: typeDocOptions }]);
+        applyDefaults(this, [{ component: Homebrew, enabled: homebrew, options: homebrewOptions }, { component: Mise, enabled: mise, options: miseOptions }, { component: Vitest, enabled: vitest, options: vitestOptions }, { component: TypeDoc, enabled: typeDoc, options: typeDocOptions }], projectOptions);
     }
 }
