@@ -12,6 +12,10 @@ function tapOf(packageName: string): string | undefined {
     return parts.length === 3 ? `${parts[0]}/${parts[1]}` : undefined;
 }
 
+/** Shell conditions for the task steps that only work as a regular user. */
+const RUNNING_AS_ROOT = '[ "$(id -u)" = 0 ]';
+const NOT_RUNNING_AS_ROOT = '[ "$(id -u)" != 0 ]';
+
 export interface HomebrewOptions {
     /**
      * Formulae to install, by name (`jq`) or fully qualified (`user/repository/formula`).
@@ -43,8 +47,15 @@ export class Homebrew extends Component {
             // brace groups, `eval` and multiple redirects are not supported by projen's
             // built-in cross-platform shell, so run this through bash
             shell: TaskShell.bash(),
-            exec: 'command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)"; }',
         });
+
+        /* Homebrew refuses to install or run as root, so as root (a container or an agent's
+         * sandbox) the default task would fail on every synth. Say why and skip instead. */
+        brewInstallTask.say("Skipping Homebrew: it does not install or run as root", { condition: RUNNING_AS_ROOT });
+        brewInstallTask.exec(
+            'command -v brew >/dev/null 2>&1 || { NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv 2>/dev/null || /opt/homebrew/bin/brew shellenv 2>/dev/null)"; }',
+            { condition: NOT_RUNNING_AS_ROOT },
+        );
 
         project.defaultTask?.spawn(brewInstallTask);
 
@@ -98,7 +109,7 @@ export class Homebrew extends Component {
 
         const brewInstallTask = this.project.tasks.tryFind("install:homebrew");
         if (brewInstallTask && !brewInstallTask.steps.some((s) => s.spawn === "homebrew:bundle")) {
-            brewInstallTask.spawn(brewBundleTask);
+            brewInstallTask.spawn(brewBundleTask, { condition: NOT_RUNNING_AS_ROOT });
         }
     }
 }

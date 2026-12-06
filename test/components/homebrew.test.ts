@@ -38,7 +38,7 @@ it("creates brew tasks that can be spawned", () => {
 
     expect(brewInstallTask).toBeDefined();
     expect(brewBundleTask).toBeDefined();
-    expect(brewInstallTask?.steps[0].exec).toContain("brew");
+    expect(brewInstallTask?.steps.find((s) => s.exec)?.exec).toContain("brew");
     expect(brewBundleTask?.steps[0].exec).toContain("brew bundle");
 });
 
@@ -132,4 +132,18 @@ it("adds no tap for a name that isn't fully qualified", () => {
         .filter((line: string) => line.trim());
 
     expect(lines).toEqual(['brew "user/formula"']);
+});
+
+it("install:homebrew skips the install and the bundle as root, and says so", () => {
+    const project = new Project({ name: "test" });
+    new Homebrew(project, { packages: ["jq"] });
+
+    const steps = project.tasks.tryFind("install:homebrew")?.steps ?? [];
+    const notice = steps.find((s) => s.say !== undefined);
+    const install = steps.find((s) => s.exec?.includes("Homebrew/install"));
+    const bundle = steps.find((s) => s.spawn === "homebrew:bundle");
+
+    expect(notice?.condition).toBe('[ "$(id -u)" = 0 ]');
+    expect(install?.condition).toBe('[ "$(id -u)" != 0 ]');
+    expect(bundle?.condition).toBe('[ "$(id -u)" != 0 ]');
 });
