@@ -749,7 +749,7 @@ export class ProjectGenerator extends projen.Component {
      * Called by Projen during the synthesis phase to generate the project class file.
      * The file is marked as readonly to prevent manual editing.
      */
-    preSynthesize(): void {
+    override preSynthesize(): void {
         const content = this.renderer.render(this.options, this.optionsProperties);
 
         new TypeScriptClassFile(this.project, this.options.filePath, content, {

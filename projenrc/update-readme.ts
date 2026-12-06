@@ -38,8 +38,8 @@ interface GeneratedSpan {
 
 /**
  * Reads the authoritative version values. `src/versions.json` is the generated
- * source of truth for CDK, TypeScript and Node.js versions; `src/config.ts` holds
- * the hand-set constructs and pnpm versions and derives the jsii version.
+ * source of truth for CDK, constructs, TypeScript and Node.js versions; `src/config.ts`
+ * holds the hand-set pnpm version and derives the jsii version.
  */
 function readVersions(): {
     pnpmVersion: string;
@@ -51,13 +51,13 @@ function readVersions(): {
 } {
     const versions = JSON.parse(readFileSync(join(repositoryRoot, "src", "versions.json"), "utf-8")) as {
         cdkVersion: string;
+        constructsVersion: string;
         typescriptVersion: string;
         minNodeVersion: string;
     };
 
     const config = readFileSync(join(repositoryRoot, "src", "config.ts"), "utf-8");
 
-    const constructsVersion = matchOne(config, /constructsVersion:\s*"([^"]+)"/, "constructsVersion in src/config.ts");
     const pnpmVersion = matchOne(config, /pnpmVersion:\s*"([^"]+)"/, "pnpmVersion in src/config.ts");
 
     return {
@@ -67,7 +67,7 @@ function readVersions(): {
         cdkVersion: versions.cdkVersion,
         // mirrors the `jsiiVersion` getter in src/config.ts defaults (`~${typescriptVersion}`)
         jsiiVersion: `~${versions.typescriptVersion}`,
-        constructsVersion,
+        constructsVersion: versions.constructsVersion,
     };
 }
 

@@ -6,7 +6,7 @@ Opinionated projen project types that scaffold TypeScript, JSII and AWS CDK repo
 [![build status badge from the GitHub Actions build workflow](https://img.shields.io/github/actions/workflow/status/nikovirtala/projen-constructs/build.yml?branch=main&label=build)](https://github.com/nikovirtala/projen-constructs/actions/workflows/build.yml)
 [![license badge, Apache-2.0](https://img.shields.io/npm/l/@nikovirtala/projen-constructs?label=license)](./LICENSE)
 [![supported Node.js version badge, requires Node.js 26.13.0 or newer](https://img.shields.io/badge/node-%3E%3D26.13.0-informational?label=node)](https://nodejs.org)
-[![projen peer dependency version badge, requires projen 0.104.23 or newer](https://img.shields.io/badge/projen-%5E0.104.23-informational?label=projen)](https://projen.io)
+[![projen peer dependency version badge, requires projen 0.105.24 or newer](https://img.shields.io/badge/projen-%5E0.105.24-informational?label=projen)](https://projen.io)
 
 ## Why this exists
 
@@ -29,7 +29,7 @@ Reach for plain projen instead when:
 
 ## Status and supported versions
 
-Stability: **stable**. This library requires `projen` ^0.104.23, pnpm 12, and Node.js >= 26.13.0.
+Stability: **stable**. This library requires `projen` ^0.105.24, pnpm 12, and Node.js >= 26.13.0.
 These values are maintained in `src/versions.json` and the project configuration; the numbers quoted
 across this documentation track those sources.
 

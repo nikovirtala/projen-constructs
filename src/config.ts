@@ -7,7 +7,6 @@ import * as versions from "./versions.json";
 export const defaults = {
     author: "Niko Virtala",
     authorAddress: "niko.virtala@hey.com",
-    constructsVersion: "10.4.3",
     ...versions,
     get jsiiVersion() {
         return `~${this.typescriptVersion}`;
@@ -147,7 +146,7 @@ export const projectDefaultOptions = {
      */
     pnpmOptions: {
         workspaceYamlOptions: {
-            nodeLinker: javascript.PnpmWorkspaceYamlSchemaNodeLinker.HOISTED,
+            nodeLinker: "hoisted",
             minimumReleaseAge: 0,
             /**
              * pnpm blocks dependency install scripts by default and, since pnpm 11, fails
@@ -166,7 +165,7 @@ export const projectDefaultOptions = {
              *
              * @see https://pnpm.io/settings/build#verifydepsbeforerun
              */
-            verifyDepsBeforeRun: false,
+            verifyDepsBeforeRun: javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.fromBoolean(false),
         },
     },
     projenrcTs: true,

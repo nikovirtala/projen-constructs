@@ -300,7 +300,7 @@
       "description": "Runs after upgrading dependencies",
       "steps": [
         {
-          "exec": "pnpm dlx npm-check-updates@18 --upgrade --target=minor --peer --dep=dev,peer --filter=@mrgrain/cdk-esbuild"
+          "exec": "pnpm dlx npm-check-updates@18 --upgrade --target=minor --peer --dep=dev,peer --filter=@mrgrain/cdk-esbuild,constructs,projen"
         },
         {
           "exec": "pnpm i --no-frozen-lockfile"
@@ -438,7 +438,7 @@
           "execArgs": [
             "pnpm",
             "dlx",
-            "npm-check-updates@20",
+            "npm-check-updates@22",
             "--upgrade",
             "--target=minor",
             "--peer",

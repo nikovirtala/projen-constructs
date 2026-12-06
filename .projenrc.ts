@@ -148,9 +148,10 @@ project.github?.tryFindWorkflow("upgrade-main")?.file?.patch(
     }),
 );
 
-// @mrgrain/cdk-esbuild is both dev and peer dependency which ncu doesn't update on a single run
+// @mrgrain/cdk-esbuild, constructs and projen are both dev and peer dependencies, which ncu doesn't
+// update on a single run; left alone, the peer range lags behind the version the library is built with
 project.upgradeWorkflow?.postUpgradeTask.exec(
-    "pnpm dlx npm-check-updates@18 --upgrade --target=minor --peer --dep=dev,peer --filter=@mrgrain/cdk-esbuild",
+    "pnpm dlx npm-check-updates@18 --upgrade --target=minor --peer --dep=dev,peer --filter=@mrgrain/cdk-esbuild,constructs,projen",
 );
 project.upgradeWorkflow?.postUpgradeTask.exec("pnpm i --no-frozen-lockfile");
 // regenerate .jsii so the committed manifest carries the upgraded jsii toolchain's jsiiVersion + fingerprint
@@ -196,12 +197,12 @@ docs?.addJob("deploy", {
         },
         {
             name: "Setup pnpm",
-            uses: "pnpm/action-setup@v6.0.10",
+            uses: "pnpm/action-setup@v6.1.1",
             with: { version: "12.16.1" },
         },
         {
             name: "Setup Node.js",
-            uses: "actions/setup-node@v7.0.0",
+            uses: "actions/setup-node@v7.1.0",
             with: { "node-version": "26.13.0", "package-manager-cache": false },
         },
         {
