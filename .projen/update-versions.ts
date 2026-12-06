@@ -53,14 +53,16 @@ async function getJsiiCompatibleTypescriptVersion(): Promise<string> {
 }
 
 async function main() {
-    const [cdkVersion, typescriptVersion, nodeVersion] = await Promise.all([
+    const [cdkVersion, constructsVersion, typescriptVersion, nodeVersion] = await Promise.all([
         getLatestVersion("aws-cdk-lib"),
+        getLatestVersion("constructs"),
         getJsiiCompatibleTypescriptVersion(),
         getLatestNodeLts(),
     ]);
 
     const versions = {
         cdkVersion,
+        constructsVersion,
         typescriptVersion,
         minNodeVersion: nodeVersion,
     };

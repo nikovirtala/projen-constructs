@@ -79,7 +79,9 @@ new Mise(project, {
 ## Homebrew
 
 [Homebrew](https://brew.sh) package management component. Writes a `Brewfile` and adds an
-`install:homebrew` task that bootstraps Homebrew and runs `brew bundle`.
+`install:homebrew` task that bootstraps Homebrew and runs `brew bundle`. Homebrew refuses to
+install or run as root, so as root (a container or an agent's sandbox) the task says so and skips
+both steps instead of failing the default task.
 
 ```typescript
 import { Homebrew } from "@nikovirtala/projen-constructs";

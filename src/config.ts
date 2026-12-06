@@ -1,5 +1,6 @@
 import { awscdk, cdk, javascript, type Component as ProjenComponent, typescript } from "projen";
 import type { TypeScriptProjectOptions } from "projen/lib/typescript";
+import { addLicenseTitle, type LicenseCopyrightOptions } from "./license";
 import { AwsCdkAppSampleCode } from "./native-typescript";
 import { mergeAll } from "./utils";
 import * as versions from "./versions.json";
@@ -7,7 +8,6 @@ import * as versions from "./versions.json";
 export const defaults = {
     author: "Niko Virtala",
     authorAddress: "niko.virtala@hey.com",
-    constructsVersion: "10.4.3",
     ...versions,
     get jsiiVersion() {
         return `~${this.typescriptVersion}`;
@@ -92,8 +92,10 @@ export function applyDefaults(
         | typescript.TypeScriptProject
         | cdk.JsiiProject,
     components: Component[],
+    options: LicenseCopyrightOptions = {},
 ) {
     configureProject(project);
+    addLicenseTitle(project, project.package.license, options);
     injectComponents(project, components);
 }
 
@@ -147,7 +149,7 @@ export const projectDefaultOptions = {
      */
     pnpmOptions: {
         workspaceYamlOptions: {
-            nodeLinker: javascript.PnpmWorkspaceYamlSchemaNodeLinker.HOISTED,
+            nodeLinker: "hoisted",
             minimumReleaseAge: 0,
             /**
              * pnpm blocks dependency install scripts by default and, since pnpm 11, fails
@@ -166,7 +168,7 @@ export const projectDefaultOptions = {
              *
              * @see https://pnpm.io/settings/build#verifydepsbeforerun
              */
-            verifyDepsBeforeRun: false,
+            verifyDepsBeforeRun: javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.fromBoolean(false),
         },
     },
     projenrcTs: true,
