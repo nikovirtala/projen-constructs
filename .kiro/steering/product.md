@@ -19,9 +19,9 @@ Automates project scaffolding and configuration for TypeScript, JSII, and AWS CD
 <!-- generated:product-defaults-start -->
 - Author: Niko Virtala (niko.virtala@hey.com)
 - Package Manager: pnpm 12
-- Node Version: 26.13.1
+- Node Version: 26.15.0
 - TypeScript: 6.0.3
-- CDK Version: 2.277.0
+- CDK Version: 2.278.0
 <!-- generated:product-defaults-end -->
 - Code Quality: Biome for formatting and linting
 - Testing: Vitest with coverage
