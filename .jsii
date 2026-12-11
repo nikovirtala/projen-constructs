@@ -7,13 +7,13 @@
     ]
   },
   "bundled": {
-    "@mrgrain/jsii-struct-builder": "^0.7.64",
+    "@mrgrain/jsii-struct-builder": "^0.8.0",
     "case": "^1.6.3"
   },
   "dependencies": {
-    "@mrgrain/cdk-esbuild": "^5.8.5",
+    "@mrgrain/cdk-esbuild": "^5.9.0",
     "constructs": "^10.8.1",
-    "projen": "^0.105.24"
+    "projen": "^0.105.32"
   },
   "dependencyClosure": {
     "@aws-cdk/asset-awscli-v1": {
@@ -4183,7 +4183,7 @@
     "stability": "stable"
   },
   "homepage": "https://github.com/nikovirtala/projen-constructs.git",
-  "jsiiVersion": "6.0.22 (build 18ee2f1)",
+  "jsiiVersion": "6.0.26 (build f23ad01)",
   "license": "Apache-2.0",
   "metadata": {
     "jsii": {
@@ -12208,10 +12208,10 @@
             "union": {
               "types": [
                 {
-                  "primitive": "string"
+                  "primitive": "boolean"
                 },
                 {
-                  "primitive": "boolean"
+                  "primitive": "string"
                 },
                 {
                   "fqn": "@nikovirtala/projen-constructs.ComponentOptions"
@@ -22159,5 +22159,5 @@
     }
   },
   "version": "0.0.0",
-  "fingerprint": "zoWjHi9QGvW/S1+1+a9IezItDXmUUniyxxLZGSnEUJs="
+  "fingerprint": "SG06p5TA1zUy/V/vYyRVHb5iBmLtMGbSlBMOmf4K7Zw="
 }

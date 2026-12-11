@@ -12,9 +12,9 @@ Every project type ships with the same opinionated defaults:
 - **Author**: Niko Virtala (niko.virtala@hey.com)
 - **Default release branch**: main
 - **Package manager**: pnpm 12.16.1
-- **Node version**: 26.13.1
+- **Node version**: 26.15.0
 - **TypeScript**: 6.0.3
-- **CDK version**: 2.277.0 (for CDK projects)
+- **CDK version**: 2.278.0 (for CDK projects)
 - **JSII version**: ~6.0.3 (for JSII projects)
 <!-- generated:version-table-end -->
 

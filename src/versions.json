@@ -1,6 +1,6 @@
 {
-    "cdkVersion": "2.277.0",
+    "cdkVersion": "2.278.0",
     "constructsVersion": "10.8.1",
     "typescriptVersion": "6.0.3",
-    "minNodeVersion": "26.13.1"
+    "minNodeVersion": "26.15.0"
 }
