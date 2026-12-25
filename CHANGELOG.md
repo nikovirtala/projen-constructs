@@ -9,7 +9,9 @@ Releases are published automatically with [commit-and-tag-version](https://githu
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- The generated `auto-approve` and `pull-request-lint` workflows run on `pull_request` instead of `pull_request_target`, which GitHub blocks by default in public repositories since 2 December 2026. Their runs ended in `startup_failure`, so dependency upgrade pull requests never got the approval they wait for. Pull requests from forks are not auto-approved. Set `githubOptions.pullRequestLintOptions.trigger` to keep `pull_request_target` for the lint.
 
 ## [0.5.0] - 2026-11-03
 

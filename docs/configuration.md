@@ -72,6 +72,45 @@ When you start a new project by hand, make sure `package.json` has `"type": "mod
 first `node .projenrc.ts`: `npm init` writes `"type": "commonjs"`, which makes Node.js reject the
 `import` statements in `.projenrc.ts`.
 
+## GitHub workflows
+
+GitHub blocks the `pull_request_target` event by default in public repositories
+([docs](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)).
+projen's `auto-approve` and `pull-request-lint` workflows use it, so their runs end in
+`startup_failure`, upgrade pull requests never get the approval Mergify waits for, and they pile up.
+Generated projects therefore run both workflows on `pull_request`, with projen's event types
+(`labeled`, `opened`, `synchronize`, `reopened`, `ready_for_review`; the lint also runs on `edited`).
+The job condition (the `auto-approve` label and the allowed user) and the job permission
+(`pull-requests: write`) stay as projen generates them.
+
+- **Auto-approve** only approves pull requests from a branch of the same repository, such as the
+  dependency upgrade pull requests, because only there does `pull_request` give the job its
+  `pull-requests: write` token. On pull requests from forks the token is read-only, so they are not
+  auto-approved. projen has no trigger option for `AutoApprove` yet
+  ([projen#5118](https://github.com/projen/projen/issues/5118)), so the library rewrites the
+  generated event. Remove that once projen has the option.
+- **Pull request lint** uses projen's `trigger` option. To use another trigger, set it yourself:
+
+  ```typescript
+  import { TypeScriptProject } from "@nikovirtala/projen-constructs";
+  import { github } from "projen";
+
+  const project = new TypeScriptProject({
+    name: "my-project",
+    defaultReleaseBranch: "main",
+    githubOptions: {
+      pullRequestLintOptions: {
+        trigger: github.PullRequestLintTrigger.PULL_REQUEST_TARGET,
+      },
+    },
+  });
+  ```
+
+  Other `githubOptions` and `pullRequestLintOptions` you pass keep the `pull_request` default.
+
+`pull_request` runs the workflow file from the pull request's merge commit, so existing projects get
+the new trigger with their next regenerated pull request, for example the nightly dependency upgrade.
+
 ## Customization
 
 Override any option by passing it to the constructor:

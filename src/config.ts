@@ -1,5 +1,6 @@
-import { awscdk, cdk, javascript, type Component as ProjenComponent, typescript } from "projen";
+import { awscdk, cdk, github, javascript, type Component as ProjenComponent, typescript } from "projen";
 import type { TypeScriptProjectOptions } from "projen/lib/typescript";
+import { useAutoApproveOnPullRequest } from "./auto-approve";
 import { addLicenseTitle, type LicenseCopyrightOptions } from "./license";
 import { AwsCdkAppSampleCode } from "./native-typescript";
 import { mergeAll } from "./utils";
@@ -95,6 +96,7 @@ export function applyDefaults(
     options: LicenseCopyrightOptions = {},
 ) {
     configureProject(project);
+    useAutoApproveOnPullRequest(project);
     addLicenseTitle(project, project.package.license, options);
     injectComponents(project, components);
 }
@@ -115,6 +117,16 @@ export const projectDefaultOptions = {
     github: true,
     githubOptions: {
         mergify: true,
+        /**
+         * GitHub blocks `pull_request_target` by default in public repositories, which makes
+         * the lint workflow end in `startup_failure`. Set `trigger` to
+         * `github.PullRequestLintTrigger.PULL_REQUEST_TARGET` to opt back in.
+         *
+         * @see https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target
+         */
+        pullRequestLintOptions: {
+            trigger: github.PullRequestLintTrigger.PULL_REQUEST,
+        },
     },
     autoMerge: true,
     jest: false,
