@@ -313,9 +313,6 @@
         },
         {
           "exec": "jsii --silence-warnings=reserved-word"
-        },
-        {
-          "exec": "pnpm i --no-frozen-lockfile --fix-lockfile"
         }
       ]
     },

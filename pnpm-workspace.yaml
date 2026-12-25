@@ -3,6 +3,7 @@
 shamefullyHoist: true
 nodeLinker: hoisted
 verifyDepsBeforeRun: false
+optimisticRepeatInstall: false
 minimumReleaseAge: 0
 allowBuilds:
   esbuild: true

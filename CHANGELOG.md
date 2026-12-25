@@ -12,6 +12,7 @@ Releases are published automatically with [commit-and-tag-version](https://githu
 ### Fixed
 
 - The generated `auto-approve` and `pull-request-lint` workflows run on `pull_request` instead of `pull_request_target`, which GitHub blocks by default in public repositories since 2 December 2026. Their runs ended in `startup_failure`, so dependency upgrade pull requests never got the approval they wait for. Pull requests from forks are not auto-approved. Set `githubOptions.pullRequestLintOptions.trigger` to keep `pull_request_target` for the lint.
+- Generated projects now set `optimisticRepeatInstall: false` in `pnpm-workspace.yaml`. With pnpm's default, the install that follows `projen upgrade` was skipped as "Already up to date" and `pnpm-lock.yaml` kept the specifiers `pnpm update` had raised, so the next `pnpm i --frozen-lockfile` failed with `ERR_PNPM_OUTDATED_LOCKFILE`. A project's own `workspaceYamlOptions` keep this default unless they set the key.
 
 ## [0.5.0] - 2026-11-03
 

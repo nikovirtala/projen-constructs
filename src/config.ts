@@ -181,6 +181,19 @@ export const projectDefaultOptions = {
              * @see https://pnpm.io/settings/build#verifydepsbeforerun
              */
             verifyDepsBeforeRun: javascript.PnpmWorkspaceYamlSchemaVerifyDepsBeforeRun.fromBoolean(false),
+            /**
+             * `projen upgrade` runs `pnpm update`, which raises specifiers in both `package.json`
+             * and `pnpm-lock.yaml`. The synth after it writes `package.json` back to projen's own
+             * ranges, and projen then runs `pnpm i --no-frozen-lockfile`. With the default
+             * `optimisticRepeatInstall: true` pnpm answers "Already up to date" from its workspace
+             * state and skips that install, so the lockfile keeps the raised specifiers. The upgrade
+             * pull request still builds, and the next `pnpm i --frozen-lockfile` fails with
+             * `ERR_PNPM_OUTDATED_LOCKFILE`. Turning the shortcut off makes the install reconcile
+             * the lockfile.
+             *
+             * @see https://pnpm.io/settings#optimisticrepeatinstall
+             */
+            optimisticRepeatInstall: false,
         },
     },
     projenrcTs: true,
