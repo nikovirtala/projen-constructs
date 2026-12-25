@@ -32,6 +32,11 @@ get:
 | `allowBuilds`          | `esbuild: true`   | esbuild links its platform binary in a postinstall script, and pnpm 11 fails an install with ignored builds   |
 | `verifyDepsBeforeRun`  | `false`           | projen resolves the task `PATH` with `$(pnpm -c exec ...)`, which otherwise re-enters `pnpm install` and deadlocks |
 | `minimumReleaseAge`    | `0`              | the pnpm 11 default of 1440 minutes makes pnpm write `minimumReleaseAgeExclude` entries into this generated file |
+| `optimisticRepeatInstall` | `false`        | with the default, pnpm skips the install that follows `projen upgrade` and leaves `pnpm-lock.yaml` with specifiers that `package.json` no longer has, so the next `pnpm i --frozen-lockfile` fails with `ERR_PNPM_OUTDATED_LOCKFILE` |
+
+A project that sets its own `pnpmOptions.workspaceYamlOptions` keeps these defaults for every key it does not
+set. Setting `optimisticRepeatInstall: true` there turns the shortcut back on; see
+[pnpm's setting reference](https://pnpm.io/settings#optimisticrepeatinstall).
 
 ## TypeScript configuration
 
