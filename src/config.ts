@@ -2,6 +2,7 @@ import { awscdk, cdk, github, javascript, type Component as ProjenComponent, typ
 import type { TypeScriptProjectOptions } from "projen/lib/typescript";
 import { useAutoApproveOnPullRequest } from "./auto-approve";
 import { addLicenseTitle, type LicenseCopyrightOptions } from "./license";
+import { useMergifyAutoMerge } from "./mergify-auto-merge";
 import { AwsCdkAppSampleCode } from "./native-typescript";
 import { mergeAll } from "./utils";
 import * as versions from "./versions.json";
@@ -97,6 +98,7 @@ export function applyDefaults(
 ) {
     configureProject(project);
     useAutoApproveOnPullRequest(project);
+    useMergifyAutoMerge(project);
     addLicenseTitle(project, project.package.license, options);
     injectComponents(project, components);
 }
