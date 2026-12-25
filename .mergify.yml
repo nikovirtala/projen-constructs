@@ -24,3 +24,5 @@ pull_request_rules:
       - check-success=package-js
 merge_queue:
   max_parallel_checks: 1
+merge_protections_settings:
+  auto_merge_conditions: true

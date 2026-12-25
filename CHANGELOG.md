@@ -9,6 +9,10 @@ Releases are published automatically with [commit-and-tag-version](https://githu
 
 ## [Unreleased]
 
+### Added
+
+- Generated projects set `merge_protections_settings.auto_merge_conditions: true` in `.mergify.yml`, so approved, green pull requests are queued by Mergify's [Auto-Merge](https://docs.mergify.com/merge-protections/auto-merge). Mergify's `pull_request_rules` (Workflow Automation), which projen's `AutoMerge` uses to queue them, is [sunset](https://docs.mergify.com/changelog/2026-12-16-workflow-automation-is-sunset/) and no longer runs in some repositories, where upgrade pull requests stopped at "Merge queue is ready". The `pull_request_rules` entry stays. Auto-Merge needs Merge Protections turned on for the repository in Mergify; see [Merging upgrade pull requests](docs/configuration.md#merging-upgrade-pull-requests). Projects with `autoMerge: false`, `githubOptions.mergify: false` or `github: false` get no setting.
+
 ### Fixed
 
 - The generated `auto-approve` and `pull-request-lint` workflows run on `pull_request` instead of `pull_request_target`, which GitHub blocks by default in public repositories since 2 December 2026. Their runs ended in `startup_failure`, so dependency upgrade pull requests never got the approval they wait for. Pull requests from forks are not auto-approved. Set `githubOptions.pullRequestLintOptions.trigger` to keep `pull_request_target` for the lint.

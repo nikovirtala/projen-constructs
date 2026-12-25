@@ -116,6 +116,45 @@ The job condition (the `auto-approve` label and the allowed user) and the job pe
 `pull_request` runs the workflow file from the pull request's merge commit, so existing projects get
 the new trigger with their next regenerated pull request, for example the nightly dependency upgrade.
 
+## Merging upgrade pull requests
+
+Dependency upgrade pull requests merge without a click:
+
+1. The upgrade workflow opens a pull request with the `auto-approve` and `auto-merge` labels, using the
+   `PROJEN_GITHUB_TOKEN` secret so that its checks run.
+2. The `auto-approve` workflow approves it (see [GitHub workflows](#github-workflows)).
+3. Mergify queues it once the queue rule's `queue_conditions` in `.mergify.yml` pass: one approval, no
+   `do-not-merge` label, and the build checks (`build`, plus `package-js` for projects with a package job).
+   `merge_protections_settings.auto_merge_conditions: true` makes Mergify's
+   [Auto-Merge](https://docs.mergify.com/merge-protections/auto-merge) do this. With the merge queue on it
+   needs no `merge_protections` rules.
+4. The merge queue merges it with a squash, using the pull request title and body.
+
+projen's `pull_request_rules` entry, which queues the same pull requests, stays in `.mergify.yml`. Mergify
+has [sunset](https://docs.mergify.com/changelog/2026-12-16-workflow-automation-is-sunset/) that section and
+removes it on 31 December 2027, and it no longer runs in some repositories. A pull request that both
+ask Mergify to queue is queued once: Mergify refuses to queue one that
+[is already queued](https://docs.mergify.com/commands/queue/). The library drops the entry and the setting's
+module once projen generates `merge_protections_settings` itself.
+
+Outside the code, the repository needs:
+
+- the `PROJEN_GITHUB_TOKEN` secret, a token that can open pull requests and trigger workflows
+- **Allow GitHub Actions to create and approve pull requests** turned on in the repository's Actions settings
+- the [Mergify GitHub App](https://docs.mergify.com/integrations/github) installed with access to the repository
+- Merge Protections turned on for the repository in Mergify. Auto-Merge does nothing without it. Mergify's
+  [setup guide](https://docs.mergify.com/merge-protections/setup) says where: in the
+  [Mergify dashboard](https://dashboard.mergify.com), go to **Merge Protections**, select the repository and
+  activate the product.
+
+Projects built on plain projen types, not on this library's project types, set it in their own `.projenrc.ts`:
+
+```typescript
+project.tryFindObjectFile(".mergify.yml")?.addOverride("merge_protections_settings", {
+  auto_merge_conditions: true,
+});
+```
+
 ## Customization
 
 Override any option by passing it to the constructor:
