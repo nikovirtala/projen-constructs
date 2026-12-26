@@ -28,21 +28,13 @@
       "!.projen/tasks.json",
       "!.vscode/extensions.json",
       "!.vscode/settings.json",
-      "!Brewfile",
-      "!mise.toml",
       "!projenrc/tsconfig.json",
-      "!src/project-type.ts",
       "!src/projects/awscdk-construct-library-options.generated.ts",
-      "!src/projects/awscdk-construct-library.generated.ts",
       "!src/projects/awscdk-typescript-app-options.generated.ts",
-      "!src/projects/awscdk-typescript-app.generated.ts",
       "!src/projects/jsii-options.generated.ts",
-      "!src/projects/jsii.generated.ts",
       "!src/projects/typescript-options.generated.ts",
-      "!src/projects/typescript.generated.ts",
       "!test/tsconfig.json",
-      "!tsconfig.json",
-      "!vitest.config.ts"
+      "!tsconfig.json"
     ]
   },
   "formatter": {
