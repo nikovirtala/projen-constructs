@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@mrgrain/jsii-struct-builder':
         specifier: ^0.8.1
-        version: 0.8.1(projen@0.105.47(constructs@10.8.1))
+        version: 0.8.1(projen@0.105.48(constructs@10.8.1))
       case:
         specifier: ^1.6.3
         version: 1.6.3
       projen:
-        specifier: ^0.105.47
-        version: 0.105.47(constructs@10.8.1)
+        specifier: ^0.105.48
+        version: 0.105.48(constructs@10.8.1)
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5
@@ -50,13 +50,13 @@ importers:
         version: 1.501.0(supports-color@7.2.0)
       jsii-docgen:
         specifier: ^10.5.0
-        version: 10.14.0(jsii-rosetta@6.0.31(supports-color@7.2.0))
+        version: 10.14.1(jsii-rosetta@6.0.32(supports-color@7.2.0))
       jsii-pacmak:
         specifier: ^1.145.0
-        version: 1.145.0(jsii-rosetta@6.0.31(supports-color@7.2.0))
+        version: 1.145.0(jsii-rosetta@6.0.32(supports-color@7.2.0))
       jsii-rosetta:
         specifier: ~6.0.3
-        version: 6.0.31(supports-color@7.2.0)
+        version: 6.0.32(supports-color@7.2.0)
       tsx:
         specifier: ^4.23.16
         version: 4.23.16
@@ -1284,8 +1284,8 @@ packages:
     resolution: {integrity: sha512-ZB/Lz9tLQeb/lwprCRjKu2699jzz0C9/6qfO00zSskX96Suit0UnOUR+d1uJ3vvS9RgPYH2Ig9WRjFv5lx86ZQ==}
     hasBin: true
 
-  jsii-docgen@10.14.0:
-    resolution: {integrity: sha512-np9EV7z1Q62gm0QYk7UU2Zb2/gUlg1pER4n90a0f9crf2T7L3Q7igc2K7xa1Gwz9pmrzukgmLHpALRR34ymjuA==}
+  jsii-docgen@10.14.1:
+    resolution: {integrity: sha512-WPKY9xxxAr1IlQgFAeKDRGJ3C0v32Rq289MCwoFcy+VKmjTzOjzBVf5PyQzZNSTa2feE4acmVlJA1AfJ8srA4g==}
     hasBin: true
     peerDependencies:
       jsii-rosetta: ^1.85.0 || ~5.0.14 || ~5.1.2 || ~5.2.0 || ~5.3.0 || ~5.4.0 || ~5.5.0 || ~5.6.0 || ~5.7.0 || ~5.8.0 || ~5.9.1 || ~6.0.0 || ~7.1.1
@@ -1301,8 +1301,8 @@ packages:
     resolution: {integrity: sha512-l0ZW/PRKqiLfIvGvkIUj2MCF3Z2yBH8iTN8KihuZ3yY5JD3dyrWyPzNdt9n85tigavJLibFHZjLw7WVb/kTbIw==}
     hasBin: true
 
-  jsii-rosetta@6.0.31:
-    resolution: {integrity: sha512-BUnRr8S7CBxQjjO/hB4493+4eG6BGKrsAmZDhrY717HJCP3GrFWsxWMoAdAnp1E8TsYdVcaJOuSA4eMIpkl/4g==}
+  jsii-rosetta@6.0.32:
+    resolution: {integrity: sha512-HKkKUzoBglRBjKcJPcqR6J40G5/M+OOXtWw4kcU2ST8JMauG6lq4+yypfXm5zvo+XzsxTmtX6k6DpYIgyDPLmQ==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
 
@@ -1452,8 +1452,8 @@ packages:
     resolution: {integrity: sha512-DTPx3RWSSnWyzLxQnlH0rJP+EW5ekl16ZU4/psbIhA0e53kJfdgaN5vKM+xP7yJtXVu+nfdVFmlgFDEKAe4Pyw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  projen@0.105.47:
-    resolution: {integrity: sha512-ECqMcnhjOvYIwRrsaBTMxwrEMbN9XugtNpoc4foKkO+iwptwtKuwf1SmsKKZgOLUpz0C8c8WUmcNTe0pJostUw==}
+  projen@0.105.48:
+    resolution: {integrity: sha512-7odYd7xz4E31/GoQM5ohYsOXEN0qZSBhvj1hWD94hWXbVLzgpVHxO3mnNhDjQg6Z/3xtWnm84Uu+4i4jcTefIg==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
     peerDependencies:
@@ -1545,11 +1545,11 @@ packages:
   std-env@4.3.0:
     resolution: {integrity: sha512-OtU/EgQ1kIm5KwqQpBC6ZEMXrZRui11w8zgfTWp8cdO9B8OaPsbA8bTHO2P+HNo1VlUTGMVBwPhydu6poeXiag==}
 
-  stream-chain@4.4.2:
-    resolution: {integrity: sha512-6WQtf7XW70N8/IXV4DfpTswi0VHTahsB0nO5UlLGp5HarJN+Q7VHT5HvBMlH9x0x77e+kJFnQkhkCdvFkwv2Vw==}
+  stream-chain@4.4.3:
+    resolution: {integrity: sha512-bVeANBrBws1IZ+sTJssaQFaUaXjxVAj36gK8rS9eqxR2ibf4+BXcbQ/MuRIjSOXyZlcJXRUharTpNKoF9/JmZA==}
 
-  stream-json@3.9.0:
-    resolution: {integrity: sha512-kL2w6owYCdzCRApK9/9HI7Vgrd+0iWE5tTGc8P/AS2AdPoHcFTQwUek66sbMpfaX73lgHvDN+u1AoRC/dzB1Hw==}
+  stream-json@3.9.1:
+    resolution: {integrity: sha512-YT/jWkAYMizFWp3Sj+Qv4PZwIj7LomqD0TemdmsvI4C+U6a4sLeLPs9BKCYVHml30AtSb09yd09E3wGA9937Gg==}
 
   streamroller@3.1.5:
     resolution: {integrity: sha512-KFxaM7XT+irxvdqSP1LGLgNWbYN7ay5owZ3r/8t77p+EtSUAfUgtl7be3xtqtOmGUl9K9YPO2ca8133RlTjvKw==}
@@ -2155,10 +2155,10 @@ snapshots:
     optionalDependencies:
       esbuild: 0.28.2
 
-  '@mrgrain/jsii-struct-builder@0.8.1(projen@0.105.47(constructs@10.8.1))':
+  '@mrgrain/jsii-struct-builder@0.8.1(projen@0.105.48(constructs@10.8.1))':
     dependencies:
       '@jsii/spec': 1.501.0
-      projen: 0.105.47(constructs@10.8.1)
+      projen: 0.105.48(constructs@10.8.1)
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
@@ -2883,19 +2883,19 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  jsii-docgen@10.14.0(jsii-rosetta@6.0.31(supports-color@7.2.0)):
+  jsii-docgen@10.14.1(jsii-rosetta@6.0.32(supports-color@7.2.0)):
     dependencies:
       '@jsii/spec': 1.501.0
       case: 1.6.3
       fast-glob: 3.3.3
       fs-extra: 10.1.0
       jsii-reflect: 1.501.0
-      jsii-rosetta: 6.0.31(supports-color@7.2.0)
+      jsii-rosetta: 6.0.32(supports-color@7.2.0)
       json-stream-stringify: 3.1.7
       semver: 7.8.6
       yargs: 16.2.2
 
-  jsii-pacmak@1.145.0(jsii-rosetta@6.0.31(supports-color@7.2.0)):
+  jsii-pacmak@1.145.0(jsii-rosetta@6.0.32(supports-color@7.2.0)):
     dependencies:
       '@jsii/check-node': 1.501.0
       '@jsii/spec': 1.501.0
@@ -2905,7 +2905,7 @@ snapshots:
       escape-string-regexp: 4.0.0
       fs-extra: 10.1.0
       jsii-reflect: 1.501.0
-      jsii-rosetta: 6.0.31(supports-color@7.2.0)
+      jsii-rosetta: 6.0.32(supports-color@7.2.0)
       semver: 7.8.6
       spdx-license-list: 6.12.0
       xmlbuilder: 15.1.1
@@ -2920,7 +2920,7 @@ snapshots:
       oo-ascii-tree: 1.501.0
       yargs: 17.7.3
 
-  jsii-rosetta@6.0.31(supports-color@7.2.0):
+  jsii-rosetta@6.0.32(supports-color@7.2.0):
     dependencies:
       '@jsii/check-node': 1.501.0
       '@jsii/spec': 1.501.0
@@ -2931,7 +2931,7 @@ snapshots:
       jsii: 6.0.29(supports-color@7.2.0)
       semver: 7.8.6
       semver-intersect: 1.5.0
-      stream-json: 3.9.0
+      stream-json: 3.9.1
       typescript: 6.0.3
       workerpool: 6.5.1
       yargs: 17.7.3
@@ -3096,7 +3096,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
-  projen@0.105.47(constructs@10.8.1):
+  projen@0.105.48(constructs@10.8.1):
     dependencies:
       constructs: 10.8.1
 
@@ -3183,11 +3183,11 @@ snapshots:
 
   std-env@4.3.0: {}
 
-  stream-chain@4.4.2: {}
+  stream-chain@4.4.3: {}
 
-  stream-json@3.9.0:
+  stream-json@3.9.1:
     dependencies:
-      stream-chain: 4.4.2
+      stream-chain: 4.4.3
 
   streamroller@3.1.5(supports-color@7.2.0):
     dependencies:
