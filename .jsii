@@ -13,7 +13,7 @@
   "dependencies": {
     "@mrgrain/cdk-esbuild": "^5.10.0",
     "constructs": "^10.8.1",
-    "projen": "^0.105.48"
+    "projen": "^0.105.49"
   },
   "dependencyClosure": {
     "@aws-cdk/asset-awscli-v1": {
@@ -22159,5 +22159,5 @@
     }
   },
   "version": "0.0.0",
-  "fingerprint": "OY5LLtdZmVZ+sdMAw86lLCZf9WozW9nvTI4vECOwNHc="
+  "fingerprint": "aMFttwEmEcYeWNrfcWZ1m0q8KcHSEFDwwus+t42cWZI="
 }
