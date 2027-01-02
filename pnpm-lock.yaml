@@ -10,13 +10,13 @@ importers:
     dependencies:
       '@mrgrain/jsii-struct-builder':
         specifier: ^0.8.1
-        version: 0.8.1(projen@0.105.51(constructs@10.8.1))
+        version: 0.8.1(projen@0.105.52(constructs@10.8.1))
       case:
         specifier: ^1.6.3
         version: 1.6.3
       projen:
-        specifier: ^0.105.51
-        version: 0.105.51(constructs@10.8.1)
+        specifier: ^0.105.52
+        version: 0.105.52(constructs@10.8.1)
     devDependencies:
       '@biomejs/biome':
         specifier: ^2.5
@@ -1465,8 +1465,8 @@ packages:
     resolution: {integrity: sha512-DTPx3RWSSnWyzLxQnlH0rJP+EW5ekl16ZU4/psbIhA0e53kJfdgaN5vKM+xP7yJtXVu+nfdVFmlgFDEKAe4Pyw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  projen@0.105.51:
-    resolution: {integrity: sha512-g3CQWBqwGP4AF2R1BTEnI/8ThNs/FUd1rXkj9sAmyi6AscCSiBRpSbcljkEjiiA+MaA+owmmyI9//Eko0RpQEQ==}
+  projen@0.105.52:
+    resolution: {integrity: sha512-1sBQ5txlao0Ii7XtUEkJiJIXd/+Ji8ftR6I2lX0QhXZfL1udVYfXa8pSTh6Hj7RDH2KQaHoac7xBYjCQjAGkKA==}
     engines: {node: '>= 22.13.0'}
     hasBin: true
     peerDependencies:
@@ -2175,10 +2175,10 @@ snapshots:
     optionalDependencies:
       esbuild: 0.28.2
 
-  '@mrgrain/jsii-struct-builder@0.8.1(projen@0.105.51(constructs@10.8.1))':
+  '@mrgrain/jsii-struct-builder@0.8.1(projen@0.105.52(constructs@10.8.1))':
     dependencies:
       '@jsii/spec': 1.501.1
-      projen: 0.105.51(constructs@10.8.1)
+      projen: 0.105.52(constructs@10.8.1)
 
   '@napi-rs/lzma-linux-x64-gnu@1.5.1':
     optional: true
@@ -3127,7 +3127,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.1
 
-  projen@0.105.51(constructs@10.8.1):
+  projen@0.105.52(constructs@10.8.1):
     dependencies:
       constructs: 10.8.1
 
